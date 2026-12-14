@@ -1,0 +1,154 @@
+IoU medio de las anclas: 0.79
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('dlnetwork/initialize', 'C:\Program Files\MATLAB\R2026a\toolbox\nnet\cnn\dlnetwork.m', 636)" style="font-weight:bold">dlnetwork/initialize</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026a\toolbox\nnet\cnn\dlnetwork.m',636,0)">line 636</a>)
+Invalid network.
+
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('dlnetwork', 'C:\Program Files\MATLAB\R2026a\toolbox\nnet\cnn\dlnetwork.m', 170)" style="font-weight:bold">dlnetwork</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026a\toolbox\nnet\cnn\dlnetwork.m',170,0)">line 170</a>)
+                net = initialize(net, dlX{:});
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('yolov4ObjectDetector/parseDetectorInputs', 'C:\Program Files\MATLAB\R2026a\toolbox\vision\vision\yolov4ObjectDetector.m', 1171)" style="font-weight:bold">yolov4ObjectDetector/parseDetectorInputs</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026a\toolbox\vision\vision\yolov4ObjectDetector.m',1171,0)">line 1171</a>)
+                net = dlnetwork(lgraph);
+                      ^^^^^^^^^^^^^^^^^
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('yolov4ObjectDetector', 'C:\Program Files\MATLAB\R2026a\toolbox\vision\vision\yolov4ObjectDetector.m', 316)" style="font-weight:bold">yolov4ObjectDetector</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026a\toolbox\vision\vision\yolov4ObjectDetector.m',316,0)">line 316</a>)
+                params = yolov4ObjectDetector.parseDetectorInputs(varargin{:});
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('E2_yolo_entrenar', 'C:\trabajosU\Procesamiento de Imágenes Digitales\Proyecto_G8_Globulos\codigo\E2_yolo_entrenar.m', 31)" style="font-weight:bold">E2_yolo_entrenar</a> (<a href="matlab: opentoline('C:\trabajosU\Procesamiento de Imágenes Digitales\Proyecto_G8_Globulos\codigo\E2_yolo_entrenar.m',31,0)">line 31</a>)
+det = yolov4ObjectDetector(base, clases, cajasAncla, ...
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Caused by:
+    Layer 'depthConcat1': Input size mismatch. Size of input to this layer is different from the expected input size.
+    Inputs to this layer:
+        from layer 'featureRelu_bottom_2' (size 26(S) × 26(S) × 128(C) × 1(B))
+        from layer 'featureReluSPP1' (size 25(S) × 25(S) × 256(C) × 1(B))
+} 
+clc; diary('../resultados/log_E2.txt'); E2_yolo_entrenar; diary off
+IoU medio de las anclas: 0.79
+Computing Input Normalization Statistics.
+
+*************************************************************************
+Training a YOLO v4 Object Detector for the following object classes:
+
+* WBC
+* RBC
+* PLT
+
+ 
+    <strong>Epoch</strong>    <strong>Iteration</strong>    <strong>TimeElapsed</strong>    <strong>LearnRate</strong>    <strong>TrainingLoss</strong>
+    <strong>_____</strong>    <strong>_________</strong>    <strong>___________</strong>    <strong>_________</strong>    <strong>____________</strong>
+      1         50         00:00:43        0.001         113.72   
+      1         100        00:01:15        0.001         106.35   
+      2         150        00:01:49        0.001         83.693   
+      2         200        00:02:25        0.001         66.399   
+      3         250        00:03:09        0.001         47.127   
+      3         300        00:03:53        0.001         37.639   
+      4         350        00:04:31        0.001         29.697   
+      4         400        00:05:04        0.001         28.802   
+      5         450        00:05:43        0.001         19.425   
+      5         500        00:06:21        0.001         31.036   
+      5         550        00:06:57        0.001         21.537   
+      6         600        00:07:28        0.001         18.849   
+      6         650        00:08:01        0.001         12.738   
+      7         700        00:08:33        0.001         17.386   
+      7         750        00:09:05        0.001         8.4134   
+      8         800        00:09:36        0.001         16.646   
+      8         850        00:10:08        0.001         8.889    
+      9         900        00:10:42        0.001         11.526   
+      9         950        00:11:19        0.001         16.887   
+     10        1000        00:11:53        0.001         10.47    
+     10        1050        00:12:27        0.001         10.371   
+     10        1100        00:13:01        0.001         14.353   
+     11        1150        00:13:35        0.001         19.897   
+     11        1200        00:14:09        0.001         12.398   
+     12        1250        00:14:43        0.001         12.885   
+     12        1300        00:15:14        0.001         9.2275   
+     13        1350        00:15:46        0.001         14.646   
+     13        1400        00:16:20        0.001         9.9972   
+     14        1450        00:16:51        0.001         12.643   
+     14        1500        00:17:33        0.001         13.696   
+     14        1550        00:18:16        0.001         13.574   
+     15        1600        00:18:58        0.001         9.5181   
+     15        1650        00:19:36        0.001         10.657   
+     16        1700        00:20:11        0.001          14.3    
+     16        1750        00:20:49        0.001         14.237   
+     17        1800        00:21:26        0.001         7.9996   
+     17        1850        00:22:03        0.001         5.7221   
+     18        1900        00:22:40        0.001         7.3437   
+     18        1950        00:23:17        0.001         15.446   
+     19        2000        00:23:52        0.001         10.61    
+     19        2050        00:24:28        0.001         8.3295   
+     19        2100        00:25:04        0.001         6.6307   
+     20        2150        00:25:35        0.001         10.224   
+     20        2200        00:26:05        0.001         8.7717   
+     21        2250        00:26:36        0.001         7.4861   
+     21        2300        00:27:06        0.001         9.1585   
+     22        2350        00:27:37        0.001         14.59    
+     22        2400        00:28:08        0.001         8.0942   
+     23        2450        00:28:38        0.001         6.5883   
+     23        2500        00:29:08        0.001         11.806   
+     23        2550        00:29:39        0.001         4.846    
+     24        2600        00:30:09        0.001         8.0834   
+     24        2650        00:30:40        0.001         4.9298   
+     25        2700        00:31:12        0.001         8.209    
+     25        2750        00:31:42        0.001         5.9899   
+     26        2800        00:32:13        0.001         5.1606   
+     26        2850        00:32:43        0.001         15.204   
+     27        2900        00:33:17        0.001         6.7277   
+     27        2950        00:33:47        0.001         8.321    
+     28        3000        00:34:20        0.001         7.1025   
+     28        3050        00:34:51        0.001         7.6951   
+     28        3100        00:35:22        0.001         6.1424   
+     29        3150        00:35:53        0.001         4.2852   
+     29        3200        00:36:23        0.001         8.1017   
+     30        3250        00:36:54        0.001         3.4471   
+     30        3300        00:37:24        0.001         6.5198   
+     31        3350        00:37:55        0.001         5.1317   
+     31        3400        00:38:25        0.001         4.5198   
+     32        3450        00:38:59        0.001         4.4408   
+     32        3500        00:39:32        0.001         9.0008   
+     32        3550        00:40:04        0.001         8.4674   
+     33        3600        00:40:37        0.001         5.1835   
+     33        3650        00:41:08        0.001         7.4982   
+     34        3700        00:41:39        0.001         15.583   
+     34        3750        00:42:11        0.001         8.5622   
+     35        3800        00:42:41        0.001         9.7312   
+     35        3850        00:43:12        0.001         6.5783   
+     36        3900        00:43:44       0.0001         4.705    
+     36        3950        00:44:14       0.0001         4.8595   
+     37        4000        00:44:45       0.0001         3.7636   
+     37        4050        00:45:16       0.0001         3.9729   
+     37        4100        00:45:47       0.0001         4.1266   
+     38        4150        00:46:18       0.0001         2.5927   
+     38        4200        00:46:49       0.0001         3.9497   
+     39        4250        00:47:20       0.0001         4.1988   
+     39        4300        00:47:51       0.0001         3.5021   
+     40        4350        00:48:21       0.0001         2.1031   
+     40        4400        00:48:52       0.0001         3.2909   
+     41        4450        00:49:23       0.0001         2.6901   
+     41        4500        00:49:54       0.0001         4.3952   
+     41        4550        00:50:25       0.0001         4.1726   
+     42        4600        00:50:57       0.0001         2.9274   
+     42        4650        00:51:27       0.0001         4.4482   
+     43        4700        00:51:58       0.0001         3.5903   
+     43        4750        00:52:29       0.0001         4.3964   
+     44        4800        00:53:00       0.0001         2.9674   
+     44        4850        00:53:31       0.0001         3.2261   
+     45        4900        00:54:03       0.0001         2.6466   
+     45        4950        00:54:33       0.0001         3.3138   
+     46        5000        00:55:04       0.0001         1.4606   
+     46        5050        00:55:36       0.0001         8.1088   
+     46        5100        00:56:06       0.0001         2.2828   
+     47        5150        00:56:37       0.0001         2.8742   
+     47        5200        00:57:09       0.0001         2.9217   
+     48        5250        00:57:41       0.0001         3.6402   
+     48        5300        00:58:14       0.0001         5.2129   
+     49        5350        00:58:45       0.0001         4.4148   
+     49        5400        00:59:16       0.0001         3.6363   
+     50        5450        00:59:48       0.0001         2.153    
+     50        5500        01:00:19       0.0001         3.5314   
+     50        5550        01:00:49       0.0001         3.4489   
+
+*************************************************************************
+Detector training complete.
+*************************************************************************
+
+Entrenamiento: 62.0 min
+Modelo guardado en ../modelos/yolov4_txl.mat

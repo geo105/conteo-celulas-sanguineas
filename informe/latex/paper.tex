@@ -1,0 +1,202 @@
+\documentclass[conference,10pt,letterpaper]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage{polyglossia}
+\setmainlanguage{spanish}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,multirow,array,xcolor,tikz,balance}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+\gappto\captionsspanish{\renewcommand{\tablename}{Tabla}\renewcommand{\abstractname}{Resumen}}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\definecolor{clasico}{HTML}{B3243A}
+\definecolor{dl}{HTML}{1F6FA8}
+\definecolor{leuco}{HTML}{6A3FA0}
+\definecolor{oscuro}{HTML}{3A0F1C}
+\input{numeros.tex}
+\begin{document}
+
+\title{Conteo de glóbulos rojos, leucocitos y plaquetas en frotis de cuatro microscopios: procesamiento clásico frente a aprendizaje profundo con un mismo protocolo de evaluación}
+
+\author{\IEEEauthorblockN{Hideky Edu Garnique Pisfil y George Henry Ramos Astuhuamán}
+\IEEEauthorblockA{Universidad de Ingeniería y Tecnología (UTEC), Lima, Perú\\
+EL5313 Procesamiento de Imágenes Digitales --- Grupo 8}}
+
+\maketitle
+
+\begin{abstract}
+El hemograma y la fórmula leucocitaria todavía se revisan a mano en el microscopio, y los métodos automáticos suelen ajustarse a un solo microscopio. Presentamos un sistema completo, implementado íntegramente en MATLAB, que recibe un frotis de sangre periférica y entrega el número de glóbulos rojos, leucocitos y plaquetas, el tipo de cada leucocito y la fórmula leucocitaria. La rama clásica combina normalización de color de Reinhard en CIELAB, calibración de escala por fuente, umbrales en $b^*$ y $a^*$ (Otsu), morfología matemática y \emph{watershed} con marcadores; el leucocito se describe con su núcleo y citoplasma segmentados por \emph{k-means} y 12 características invariantes a la escala. La rama de aprendizaje profundo usa YOLO v4 con SqueezeNet para contar y una CNN con \emph{transfer learning} para clasificar. Ambas ramas se evalúan con el mismo protocolo en 126 frotis de prueba de cuatro microscopios (TXL-PBC) y 267 leucocitos de tres fuentes. Con los mismos umbrales para todas las fuentes, el método clásico obtiene F1 de \FwbcCl{} en leucocitos, \FrbcCl{} en glóbulos rojos y \FpltCl{} en plaquetas; YOLO v4 alcanza \FwbcYo{}, \FrbcYo{} y \FpltYo{}. En el tipo de leucocito, el SVM sobre características clásicas acierta el \AccSVM{}\,\% y la CNN el \AccCNN{}\,\%. El sistema completo (detección más CNN) identifica correctamente el tipo en \SisYo{} de 50 frotis nunca vistos. La ablación muestra que la normalización de color y de escala es la que permite generalizar entre microscopios.
+\end{abstract}
+
+\begin{IEEEkeywords}
+frotis de sangre, conteo celular, CIELAB, normalización de color, \emph{watershed}, YOLO, \emph{transfer learning}, fórmula leucocitaria.
+\end{IEEEkeywords}
+
+\section{Introducción}
+El conteo de glóbulos rojos (RBC), leucocitos (WBC) y plaquetas (PLT), junto con la proporción de cada tipo de leucocito (fórmula leucocitaria), es uno de los exámenes de laboratorio más pedidos. Su revisión al microscopio es lenta y depende de quién cuenta, y los analizadores morfológicos digitales siguen necesitando revisión experta~\cite{kratz2019}. El procesamiento digital de imágenes ofrece una alternativa barata: segmentar las células por color y forma, separarlas y contarlas~\cite{gonzalez2018}. Más recientemente, detectores como YOLO~\cite{redmon2016} cuentan las tres células en una sola pasada~\cite{alam2019}.
+
+Dos problemas dificultan comparar estos enfoques. Primero, cada laboratorio tiñe y fotografía distinto: un umbral ajustado en un microscopio falla en otro, y aun las redes pierden capacidad de generalizar cuando cambia el equipo~\cite{kouzehkanan2022}. Segundo, la base más usada, BCCD~\cite{bccd}, deja muchos glóbulos rojos sin anotar, lo que impide medir la precisión del conteo; TXL-PBC~\cite{gan2025} corrigió esto al reanotar cuatro bases públicas con un mismo criterio.
+
+Este trabajo aporta: (i) un \textbf{método clásico completo}, con técnicas del curso, que usa \textbf{los mismos umbrales en cuatro microscopios} gracias a la normalización de color~\cite{reinhard2001} y a una calibración de escala por fuente; (ii) la \textbf{segmentación del núcleo y del citoplasma} del leucocito y 12 características invariantes a la escala; (iii) una \textbf{comparación justa con aprendizaje profundo} (YOLO v4~\cite{bochkovskiy2020} y una CNN), con el mismo test, la misma regla de acierto, intervalos de confianza por \emph{bootstrap} y prueba de McNemar; y (iv) un \textbf{sistema completo hasta la fórmula leucocitaria}, junto con los resultados negativos (el \emph{top-hat} no mejoró las plaquetas). Todo el código está en MATLAB y se reproduce con un \emph{Live Script}.
+
+\section{Trabajos relacionados}
+Los métodos clásicos para frotis segmentan por umbral en un espacio de color, limpian la máscara con morfología y separan células que se tocan con la transformada de distancia y \emph{watershed}~\cite{gonzalez2018,vincent1991,soille2003}. El umbral de Otsu~\cite{otsu1979} se adapta a cada imagen, pero supone un histograma bimodal. Para el leucocito, Zheng \emph{et al.}~\cite{zheng2018} segmentan núcleo y citoplasma con agrupamiento no supervisado refinado con un SVM, y publican dos bases con máscaras de experto que aquí usamos. En clasificación, Acevedo \emph{et al.}~\cite{acevedo2019} mostraron que las CNN con \emph{transfer learning} alcanzan alta exactitud al reconocer ocho grupos de células de la base PBC~\cite{acevedo2020}. En conteo, Alam e Islam~\cite{alam2019} entrenaron YOLO en BCCD, y Gan \emph{et al.}~\cite{gan2025} reportaron líneas base de YOLOv5, YOLOv8 y YOLOv11 en TXL-PBC. Para la variación de tinción, la normalización de Reinhard~\cite{reinhard2001} y la de Macenko~\cite{macenko2009} son las más usadas en histopatología; nosotros usamos la primera por su simplicidad.
+
+\section{Datos}
+\textbf{Frotis completos.} TXL-PBC~\cite{gan2025} integra 1\,260 frotis de cuatro bases: BCCD~\cite{bccd}, BCDD~\cite{aslan2020}, PBC~\cite{acevedo2020} y Raabin-WBC~\cite{kouzehkanan2022}, con 18\,143 cajas de RBC, WBC y PLT (Tabla~\ref{tab:datos}). Las bases difieren en tinción, resolución y aumento: el glóbulo rojo mide entre 60 y 131\,px. Usamos la partición oficial (882 entrenamiento, 252 validación, 126 prueba).
+
+\textbf{Leucocitos recortados.} Para clasificar usamos 900 leucocitos de 5 tipos: 500 de PBC (100 por tipo, con el tipo dado por los patólogos), 100 de CellaVision (\emph{Dataset 2}) y 300 de Jiangxi (\emph{Dataset 1}) de Zheng \emph{et al.}~\cite{zheng2018}, estas dos con máscaras de núcleo y citoplasma marcadas por expertos. La partición es 70/30 (633/267); en PBC se respeta la partición de TXL-PBC para que los frotis de prueba del sistema completo nunca se usen al entrenar.
+
+\begin{table}[t]
+\caption{Frotis de TXL-PBC por fuente}
+\label{tab:datos}
+\centering\small
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+Fuente & Frotis & Prueba & Tamaño (px) & RBC (px) \\
+\midrule
+BCCD~\cite{bccd} & 160 & 18 & 640 $\times$ 480 & 104 \\
+BCDD~\cite{aslan2020} & 100 & 14 & 256 $\times$ 256 & 60 \\
+PBC~\cite{acevedo2020} & 500 & 50 & 360 $\times$ 363 & 76 \\
+Raabin~\cite{kouzehkanan2022} & 500 & 44 & 575 $\times$ 575 & 131 \\
+\midrule
+Total & 1\,260 & 126 & \multicolumn{2}{c}{18\,143 cajas} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\input{diagrama.tex}
+\caption{Diagrama general del sistema. Arriba, la rama clásica (técnicas del curso); abajo, la rama de aprendizaje profundo. Ambas se evalúan con el mismo test y la misma regla de acierto.}
+\label{fig:diagrama}
+\end{figure*}
+
+\section{Método}
+La Fig.~\ref{fig:diagrama} resume el sistema y la Fig.~\ref{fig:pasos} muestra cada paso del método clásico sobre un frotis.
+
+\subsection{Preparación: color y escala}
+Cada imagen se lleva a CIELAB y cada canal $c\in\{L^*,a^*,b^*\}$ se normaliza a la media y desviación de una referencia (10 frotis de BCCD)~\cite{reinhard2001}:
+\begin{equation}
+\hat{x}_c=\frac{x_c-\mu_c}{\sigma_c}\,\sigma_c^{\mathrm{ref}}+\mu_c^{\mathrm{ref}}.
+\end{equation}
+Después, la imagen se reescala por un factor $s_f=100/\operatorname{mediana}\{d_{\mathrm{RBC}}\}_f$, donde $d_{\mathrm{RBC}}$ es el tamaño de las cajas de glóbulos rojos de la fuente $f$ en el split de entrenamiento. Equivale a conocer los µm/px de cada microscopio: $s$ = 1,00 (BCCD), \EscBCDD{} (BCDD), \EscPBC{} (PBC) y \EscRaabin{} (Raabin). Así, todos los parámetros morfológicos (radios y áreas) valen para las cuatro fuentes.
+
+\subsection{Leucocitos y plaquetas en el plano $b^*$}
+El núcleo violeta tiene $b^*$ muy negativo, mientras que el fondo y los glóbulos rojos no. Tras un suavizado gaussiano ($\sigma=1$), los píxeles con $b^*<-18$ forman la máscara violeta. No se usa Otsu porque el violeta ocupa una fracción mínima de la imagen y el histograma lo dominan el fondo y los glóbulos rojos. Un cierre con un disco de radio 15 une los lóbulos del neutrófilo y \texttt{imfill} rellena los huecos; se descartan objetos menores a 2\,000\,px. Una plaqueta es una mancha violeta de 60 a 700\,px que cumple cuatro reglas: algún píxel con $b^*<-25$, solidez $\geq 0{,}8$, lejos de un leucocito y rodeada sobre todo de fondo (si no, es un artefacto sobre un glóbulo rojo).
+
+\subsection{Glóbulos rojos: Otsu, morfología y \emph{watershed}}
+En el plano $a^*$ el glóbulo rojo es rosado ($a^*>0$) y el fondo, gris. Se excluye una zona de 30\,px alrededor de cada leucocito y se aplica Otsu~\cite{otsu1979}, que elige el umbral $t$ que maximiza la varianza entre clases
+\begin{equation}
+\sigma_B^2(t)=\omega_0(t)\,\omega_1(t)\,[\mu_0(t)-\mu_1(t)]^2 .
+\end{equation}
+Por su forma bicóncava, el glóbulo sale como anillo: un cierre (radio 3) cierra el anillo, \texttt{imfill} rellena la palidez central y una apertura (radio 4) corta puentes delgados. La transformada de distancia $D$ da un máximo por glóbulo; los mínimos de $-D$ con profundidad $h\geq3$ (\texttt{imextendedmin}) se imponen como únicos marcadores (\texttt{imimposemin}) y el \emph{watershed}~\cite{vincent1991} separa los glóbulos que se tocan. Se descartan regiones menores al 35\,\% del área mediana.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/fig_pasos_frotis.png}
+\caption{Método clásico paso a paso (frotis 410 de BCCD). 1--2: preparación; 3--6: leucocitos y plaquetas en $b^*$; 7--12: glóbulos rojos con Otsu en $a^*$, morfología, transformada de distancia y \emph{watershed} con marcadores; 13: resultado (cruz: glóbulo rojo; recuadro azul: leucocito; círculo verde: plaqueta).}
+\label{fig:pasos}
+\end{figure*}
+
+\subsection{Tipo de leucocito con características clásicas}
+El leucocito se recorta (caja + 20\,\%), se lleva a 300$\times$300\,px y se normaliza su color a una referencia de CellaVision. El núcleo es el grupo de $b^*$ mínimo de un \emph{k-means}~\cite{arthur2007} con $k=3$ sobre $b^*$, seguido de una apertura y de la selección de la región central y sus lóbulos. Para el citoplasma, un \emph{k-means} con $k=4$ sobre $(L^*,a^*,b^*)$ separa el citoplasma del glóbulo rojo y del fondo; se toma el grupo más frecuente en un anillo alrededor del núcleo, conectado a él, y se cierra y rellena (Fig.~\ref{fig:leuco}). Se miden 12 características sin unidades de longitud: relación núcleo/célula, solidez, número de lóbulos, excentricidad y circularidad del núcleo; media de $L^*$, $a^*$, $b^*$ y desviación de $L^*$ (textura y gránulos) del citoplasma; y media de $b^*$, $L^*$ y textura del núcleo. Se clasifican con distancia mínima tras normalización MinMax y con un SVM lineal multiclase~\cite{cortes1995}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/fig_pasos_leucocito.png}
+\caption{Segmentación del leucocito (eosinófilo de CellaVision). El núcleo sale de un \emph{k-means} en $b^*$ y la célula completa de un \emph{k-means} en $L^*a^*b^*$; Dice frente a la máscara del experto entre paréntesis.}
+\label{fig:leuco}
+\end{figure*}
+
+\subsection{Aprendizaje profundo}
+\textbf{Conteo con YOLO v4.} Usamos YOLO v4~\cite{bochkovskiy2020} con SqueezeNet~\cite{iandola2016} preentrenada en ImageNet~\cite{deng2009} como base, una sola cabeza sobre \texttt{fire9-concat} (con dos cabezas, el \emph{pooling} sin relleno de SqueezeNet produce mapas de tamaños incompatibles), entrada de 512$\times$512 y 6 cajas ancla obtenidas por \emph{k-means} sobre los tamaños de las cajas (IoU medio 0,79). Se entrenó con 882 frotis, 50 épocas, Adam (tasa $10^{-3}$, $10^{-4}$ desde la época 35), lotes de 8 y aumento de color y reflejos, en 62\,min en una GPU RTX~4060 de laptop. El umbral de confianza de cada clase se eligió en validación maximizando F1.
+
+\textbf{Clasificación con una CNN.} La misma SqueezeNet, con una nueva capa final de 5 salidas, se reentrenó con los 633 recortes de entrenamiento (227$\times$227\,px), 20 épocas, Adam ($10^{-4}$) y giros de 0 a 360°, reflejos y escala.
+
+\subsection{Sistema completo}
+El frotis se cuenta, cada leucocito se recorta y la CNN da su tipo; la fórmula leucocitaria es el porcentaje de cada tipo. Probamos dos recortes: el de la segmentación clásica (caja del núcleo ampliada 1,8 veces) y el de la caja de YOLO ampliada un 20\,\%, como en el entrenamiento.
+
+\subsection{Protocolo de evaluación}
+Una detección es correcta si su centroide (o el centro de la caja, en YOLO) cae dentro de una caja anotada, con emparejamiento uno a uno y un margen de 5\,px solo para plaquetas. Con los aciertos $TP$ se calculan precisión $P$, recall $R$, $F_1=2PR/(P+R)$ y el error absoluto medio del conteo por frotis (MAE). Para YOLO se reporta además la precisión media AP con IoU~$\geq0{,}5$~\cite{everingham2010}. Los intervalos de confianza del 95\,\% se obtienen con 2\,000 remuestreos \emph{bootstrap} de frotis~\cite{efron1993}, y la diferencia YOLO$-$clásico se estima con los mismos remuestreos. La segmentación del leucocito se mide con el índice de Dice~\cite{dice1945} y la clasificación con la exactitud y la prueba de McNemar~\cite{mcnemar1947}. Todos los umbrales, parámetros y pesos se fijaron con entrenamiento y validación; el test se usó una sola vez.
+
+\section{Resultados}
+\subsection{Conteo}
+La Tabla~\ref{tab:conteo} resume el conteo en los 126 frotis de prueba. En leucocitos el método clásico casi empata con YOLO v4 (diferencia de 0,02 en F1); en glóbulos rojos y plaquetas YOLO es claramente mejor, con diferencias de 0,12 y 0,27 cuyos intervalos de confianza no incluyen el cero. La Fig.~\ref{fig:fuentes} muestra que el método clásico mantiene un F1 de glóbulos rojos estable en las cuatro fuentes, y la Fig.~\ref{fig:cualitativo} compara ambos métodos sobre un frotis típico de cada microscopio. Las curvas precisión--recall de YOLO (Fig.~\ref{fig:pr}) dan AP de \APwbc{}, \AProc{} y \APplt{} para WBC, RBC y PLT.
+
+\input{tabla_conteo.tex}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig/fig_f1_fuentes.pdf}
+\caption{F1 por fuente en los frotis de prueba. BCDD no tiene plaquetas en prueba y Raabin solo 2, por lo que se omiten.}
+\label{fig:fuentes}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/fig_cualitativo.png}
+\caption{Frotis típico de cada fuente (el de número de glóbulos rojos más cercano a la mediana). Arriba: método clásico tras la preparación; abajo: YOLO v4 (azul: leucocito; rojo: glóbulo rojo; verde: plaqueta).}
+\label{fig:cualitativo}
+\end{figure*}
+
+\subsection{Ablación de la preparación}
+La Tabla~\ref{tab:ablacion} repite la evaluación quitando una pieza de la preparación. Sin la calibración de escala, el F1 de glóbulos rojos en BCDD cae de \AblBCDDcomp{} a \AblBCDDsinEsc{}: los glóbulos de 60\,px son demasiado pequeños para la apertura de radio 4. Sin la normalización de color, la precisión en leucocitos de Raabin baja de \AblRaabinComp{} a \AblRaabinSinColor{} porque su tinción más azul genera falsos núcleos. En plaquetas, en cambio, la normalización de color resta (F1 \PltSinColor{} sin normalizar frente a \FpltCl{}).
+
+\input{tabla_ablacion.tex}
+
+\subsection{\emph{Top-hat} para plaquetas tenues}
+El \emph{top-hat} negro sobre $b^*$ realza manchas oscuras pequeñas aunque el fondo varíe~\cite{soille2003}. Para buscar plaquetas más tenues que el umbral $b^*<-18$, se agregan como candidatas las manchas con \emph{top-hat} mayor que $k$ y $b^*<b_{\min}$, y se relaja la regla de intensidad a $b_{\min}$. Probamos 12 combinaciones (radio 7 o 10, $k$ = 4, 7 o 10, $b_{\min}=-10$ o $-14$) en validación. \TophatTexto{} (Tabla~\ref{tab:tophat}). Lo reportamos como resultado negativo: el cuello de botella no es encontrar manchas tenues, sino distinguirlas de los artefactos.
+
+\input{tabla_tophat.tex}
+
+\subsection{Tipo de leucocito}
+La segmentación clásica coincide bien con los expertos: Dice medio de \DiceN{} para el núcleo y \DiceC{} para la célula completa en CellaVision y Jiangxi. La Tabla~\ref{tab:clasif} compara los clasificadores en los mismos 267 leucocitos. El SVM lineal mejora mucho a la distancia mínima (\AccDM{}\,\% $\rightarrow$ \AccSVM{}\,\%), y la CNN llega al \AccCNN{}\,\%; la diferencia SVM--CNN es significativa (McNemar: \McNemar{}). La Fig.~\ref{fig:confusion} muestra que ambos métodos confunden sobre todo monocitos con neutrófilos (8 y 7 casos); el SVM además mezcla linfocitos, monocitos y neutrófilos entre sí, mientras que la CNN casi no falla en eosinófilos y basófilos, cuyos gránulos aprende directamente del color y la textura.
+
+\input{tabla_clasif.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig/fig_confusion.png}
+\caption{Matrices de confusión en los 267 leucocitos de prueba: SVM lineal sobre características clásicas (izquierda) y CNN (derecha).}
+\label{fig:confusion}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{fig/fig_pr_yolo.pdf}
+\caption{Curvas precisión--recall de YOLO v4 en los 126 frotis de prueba (IoU $\geq$ 0,5).}
+\label{fig:pr}
+\end{figure}
+
+\subsection{Sistema completo}
+En los 50 frotis de prueba de PBC, que nunca se usaron para entrenar, el tipo de leucocito es correcto en \SisCl{} con el recorte de la segmentación clásica y en \SisYo{} con la caja de YOLO. La CNN se entrenó con la caja del experto y el recorte de YOLO se le parece más; con el recorte clásico, 9 de los 10 errores se clasifican como neutrófilo (sobre todo eosinófilos y basófilos), porque el recorte centrado en el núcleo cambia la proporción de citoplasma que vio la red al entrenar. La fórmula leucocitaria calculada con el recorte de YOLO difiere de la real en 2 puntos porcentuales o menos en cada tipo (Fig.~\ref{fig:formula}). El método clásico tarda \TiempoCl{}\,s por frotis en CPU, YOLO \TiempoYo{}\,s en GPU y el sistema completo unos 0,5\,s.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig/fig_formula.pdf}
+\caption{Fórmula leucocitaria en 50 frotis de prueba de PBC: real y calculada por el sistema con cada recorte.}
+\label{fig:formula}
+\end{figure}
+
+\section{Discusión}
+\textbf{Dónde basta lo clásico.} El núcleo del leucocito es tan distinto en $b^*$ que un umbral y un cierre bastan (F1 \FwbcCl{}), y la segmentación es interpretable paso a paso. La normalización de color y de escala, que cuesta unas pocas líneas, es lo que permite usar los mismos umbrales en cuatro microscopios.
+
+\textbf{Dónde gana el aprendizaje profundo.} Cuando los glóbulos rojos se enciman, la transformada de distancia no tiene un máximo claro por glóbulo y el \emph{watershed} une o parte; YOLO aprende la forma a partir de miles de ejemplos. En plaquetas la diferencia es mayor porque son pequeñas, tenues y se confunden con artefactos de tinción, algo que el \emph{top-hat} no resolvió. En la clasificación, la CNN aprende los gránulos del citoplasma, que nuestras 12 características solo resumen con media y desviación.
+
+\textbf{Limitaciones.} (i) Las anotaciones de TXL-PBC se generaron de forma semiautomática con YOLOv8 y luego se revisaron a mano~\cite{gan2025}, lo que podría favorecer a los detectores aprendidos. (ii) BCDD no tiene plaquetas en prueba y Raabin solo 2, así que el F1 de plaquetas depende de BCCD y PBC. (iii) CellaVision aporta solo 28 leucocitos de prueba y los tipos de las bases de Zheng \emph{et al.} no fueron el foco de su validación experta. (iv) La calibración de escala requiere conocer la fuente; en un laboratorio real equivale a conocer los µm/px del microscopio. (v) Usamos una sola partición y una base liviana (SqueezeNet) para poder entrenar en una laptop.
+
+\section{Conclusiones}
+Comparamos, con el mismo test y la misma regla de acierto, un método clásico completo y una rama de aprendizaje profundo para contar células y clasificar leucocitos en frotis de cuatro microscopios. Con color y escala normalizados, el método clásico usa un solo conjunto de umbrales y alcanza F1 de \FwbcCl{} en leucocitos y \FrbcCl{} en glóbulos rojos. YOLO v4 gana donde hay ambigüedad (\FrbcYo{} y \FpltYo{} en glóbulos rojos y plaquetas) y la CNN clasifica el \AccCNN{}\,\% de los leucocitos. Combinados, el sistema da el tipo correcto en \SisYo{} de 50 frotis nuevos y una fórmula leucocitaria cercana a la real. Como trabajo futuro proponemos validar con frotis de un laboratorio local, incluir glóbulos rojos anormales y blastos, y obtener la escala de los metadatos del microscopio.
+
+\section*{Disponibilidad del código}
+El código MATLAB (R2026a), el \emph{Live Script} que reproduce todas las figuras y tablas, y su exportación a HTML y PDF se entregan con este informe.
+
+\section*{Agradecimientos}
+Al Prof. Pedro Crisóstomo por el curso EL5313, y a los autores de BCCD, BCDD, PBC, Raabin-WBC, TXL-PBC y de las bases de Zheng \emph{et al.} por publicar sus datos.
+
+\balance
+\input{refs.tex}
+\end{document}

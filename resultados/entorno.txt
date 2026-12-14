@@ -1,0 +1,259 @@
+--------------------------------------------------------------------------------------
+MATLAB Version: 26.1.0.3251617 (R2026a) Update 2
+Operating System: Microsoft Windows 11 Home Single Language Version 10.0 (Build 26300)
+Java Version: Java is not loaded
+--------------------------------------------------------------------------------------
+MATLAB                                                Version 26.1        (R2026a)
+Simulink                                              Version 26.1        (R2026a)
+5G Toolbox                                            Version 26.1        (R2026a)
+AUTOSAR Blockset                                      Version 26.1        (R2026a)
+Aerospace Blockset                                    Version 26.1        (R2026a)
+Aerospace Toolbox                                     Version 26.1        (R2026a)
+Antenna Toolbox                                       Version 26.1        (R2026a)
+Audio Toolbox                                         Version 26.1        (R2026a)
+Automated Driving Toolbox                             Version 26.1        (R2026a)
+Bioinformatics Toolbox                                Version 26.1        (R2026a)
+Bluetooth Toolbox                                     Version 26.1        (R2026a)
+C2000 Microcontroller Blockset                        Version 26.1        (R2026a)
+Communications Toolbox                                Version 26.1        (R2026a)
+Computer Vision Toolbox                               Version 26.1        (R2026a)
+Control System Toolbox                                Version 26.1        (R2026a)
+Curve Fitting Toolbox                                 Version 26.1        (R2026a)
+DDS Blockset                                          Version 26.1        (R2026a)
+DSP HDL Toolbox                                       Version 26.1        (R2026a)
+DSP System Toolbox                                    Version 26.1        (R2026a)
+Data Acquisition Toolbox                              Version 26.1        (R2026a)
+Database Toolbox                                      Version 26.1        (R2026a)
+Datafeed Toolbox                                      Version 26.1        (R2026a)
+Deep Learning HDL Toolbox                             Version 26.1        (R2026a)
+Deep Learning Toolbox                                 Version 26.1        (R2026a)
+Econometrics Toolbox                                  Version 26.1        (R2026a)
+Embedded Coder                                        Version 26.1        (R2026a)
+Financial Instruments Toolbox                         Version 26.1        (R2026a)
+Financial Toolbox                                     Version 26.1        (R2026a)
+Fixed-Point Designer                                  Version 26.1        (R2026a)
+Fuzzy Logic Toolbox                                   Version 26.1        (R2026a)
+GPU Coder                                             Version 26.1        (R2026a)
+Global Optimization Toolbox                           Version 26.1        (R2026a)
+HDL Coder                                             Version 26.1        (R2026a)
+HDL Verifier                                          Version 26.1        (R2026a)
+Image Acquisition Toolbox                             Version 26.1        (R2026a)
+Image Processing Toolbox                              Version 26.1        (R2026a)
+Industrial Communication Toolbox                      Version 26.1        (R2026a)
+Instrument Control Toolbox                            Version 26.1        (R2026a)
+LTE Toolbox                                           Version 26.1        (R2026a)
+Lidar Toolbox                                         Version 26.1        (R2026a)
+MATLAB Coder                                          Version 26.1        (R2026a)
+MATLAB Compiler                                       Version 26.1        (R2026a)
+MATLAB Compiler SDK                                   Version 26.1        (R2026a)
+MATLAB Report Generator                               Version 26.1        (R2026a)
+MATLAB Test                                           Version 26.1        (R2026a)
+Mapping Toolbox                                       Version 26.1        (R2026a)
+Medical Imaging Toolbox                               Version 26.1        (R2026a)
+Mixed-Signal Blockset                                 Version 26.1        (R2026a)
+Model Predictive Control Toolbox                      Version 26.1        (R2026a)
+Model-Based Calibration Toolbox                       Version 26.1        (R2026a)
+Motor Control Blockset                                Version 26.1        (R2026a)
+Navigation Toolbox                                    Version 26.1        (R2026a)
+Optimization Toolbox                                  Version 26.1        (R2026a)
+Parallel Computing Toolbox                            Version 26.1        (R2026a)
+Partial Differential Equation Toolbox                 Version 26.1        (R2026a)
+Phased Array System Toolbox                           Version 26.1        (R2026a)
+Powertrain Blockset                                   Version 26.1        (R2026a)
+Predictive Maintenance Toolbox                        Version 26.1        (R2026a)
+RF Blockset                                           Version 26.1        (R2026a)
+RF PCB Toolbox                                        Version 26.1        (R2026a)
+RF Toolbox                                            Version 26.1        (R2026a)
+ROS Toolbox                                           Version 26.1        (R2026a)
+Radar Toolbox                                         Version 26.1        (R2026a)
+Raspberry Pi Blockset                                 Version 26.1        (R2026a)
+Reinforcement Learning Toolbox                        Version 26.1        (R2026a)
+Requirements Toolbox                                  Version 26.1        (R2026a)
+Risk Management Toolbox                               Version 26.1        (R2026a)
+Robotics System Toolbox                               Version 26.1        (R2026a)
+Robust Control Toolbox                                Version 26.1        (R2026a)
+STM32 Microcontroller Blockset                        Version 26.1        (R2026a)
+Satellite Communications Toolbox                      Version 26.1        (R2026a)
+Sensor Fusion and Tracking Toolbox                    Version 26.1        (R2026a)
+SerDes Toolbox                                        Version 26.1        (R2026a)
+Signal Integrity Toolbox                              Version 26.1        (R2026a)
+Signal Processing Toolbox                             Version 26.1        (R2026a)
+SimBiology                                            Version 26.1        (R2026a)
+SimEvents                                             Version 26.1        (R2026a)
+Simscape                                              Version 26.1        (R2026a)
+Simscape Battery                                      Version 26.1        (R2026a)
+Simscape Driveline                                    Version 26.1        (R2026a)
+Simscape Electrical                                   Version 26.1        (R2026a)
+Simscape Fluids                                       Version 26.1        (R2026a)
+Simscape Multibody                                    Version 26.1        (R2026a)
+Simulink 3D Animation                                 Version 26.1        (R2026a)
+Simulink Check                                        Version 26.1        (R2026a)
+Simulink Code Inspector                               Version 26.1        (R2026a)
+Simulink Coder                                        Version 26.1        (R2026a)
+Simulink Compiler                                     Version 26.1        (R2026a)
+Simulink Control Design                               Version 26.1        (R2026a)
+Simulink Coverage                                     Version 26.1        (R2026a)
+Simulink Design Optimization                          Version 26.1        (R2026a)
+Simulink Design Verifier                              Version 26.1        (R2026a)
+Simulink Desktop Real-Time                            Version 26.1        (R2026a)
+Simulink FMU Builder                                  Version 26.1        (R2026a)
+Simulink Fault Analyzer                               Version 26.1        (R2026a)
+Simulink PLC Coder                                    Version 26.1        (R2026a)
+Simulink Real-Time                                    Version 26.1        (R2026a)
+Simulink Report Generator                             Version 26.1        (R2026a)
+Simulink Test                                         Version 26.1        (R2026a)
+SoC Blockset                                          Version 26.1        (R2026a)
+Spreadsheet Link                                      Version 26.1        (R2026a)
+Stateflow                                             Version 26.1        (R2026a)
+Statistics and Machine Learning Toolbox               Version 26.1        (R2026a)
+Symbolic Math Toolbox                                 Version 26.1        (R2026a)
+System Composer                                       Version 26.1        (R2026a)
+System Identification Toolbox                         Version 26.1        (R2026a)
+Text Analytics Toolbox                                Version 26.1        (R2026a)
+UAV Toolbox                                           Version 26.1        (R2026a)
+Vehicle Dynamics Blockset                             Version 26.1        (R2026a)
+Vehicle Network Toolbox                               Version 26.1        (R2026a)
+Vision HDL Toolbox                                    Version 26.1        (R2026a)
+WLAN Toolbox                                          Version 26.1        (R2026a)
+Wavelet Toolbox                                       Version 26.1        (R2026a)
+Wireless HDL Toolbox                                  Version 26.1        (R2026a)
+Wireless Network Toolbox                              Version 26.1        (R2026a)
+Wireless Testbench                                    Version 26.1        (R2026a)
+
+GPU: NVIDIA GeForce RTX 4060 Laptop GPU | memoria 8.6 GB | compute 8.9
+ADDON: Mapping Toolbox | 26.1 | MG
+ADDON: AUTOSAR Blockset | 26.1 | AS
+ADDON: 5G Toolbox | 26.1 | 5G
+ADDON: Antenna Toolbox | 26.1 | AA
+ADDON: Audio Toolbox | 26.1 | AU
+ADDON: Mixed-Signal Blockset | 26.1 | AM
+ADDON: Aerospace Blockset | 26.1 | AE
+ADDON: Phased Array System Toolbox | 26.1 | AR
+ADDON: LTE Toolbox | 26.1 | LS
+ADDON: Simulink Fault Analyzer | 26.1 | FA
+ADDON: Aerospace Toolbox | 26.1 | AT
+ADDON: Bioinformatics Toolbox | 26.1 | BI
+ADDON: Bluetooth Toolbox | 26.1 | BL
+ADDON: Database Toolbox | 26.1 | DB
+ADDON: Simscape Battery | 26.1 | BT
+ADDON: C2000 Microcontroller Blockset | 26.1 | C2
+ADDON: SoC Blockset | 26.1 | HW
+ADDON: Image Processing Toolbox | 26.1 | IP
+ADDON: Curve Fitting Toolbox | 26.1 | CF
+ADDON: Deep Learning HDL Toolbox | 26.1 | DH
+ADDON: Simulink Code Inspector | 26.1 | CI
+ADDON: Deep Learning Toolbox | 26.1 | NN
+ADDON: Communications Toolbox | 26.1 | CM
+ADDON: MATLAB Compiler | 26.1 | CO
+ADDON: Control System Toolbox | 26.1 | CT
+ADDON: Simulink Coverage | 26.1 | CV
+ADDON: Data Acquisition Toolbox | 26.1 | DA
+ADDON: DDS Blockset | 26.1 | DD
+ADDON: Datafeed Toolbox | 26.1 | DF
+ADDON: Parallel Computing Toolbox | 26.1 | DM
+ADDON: Automated Driving Toolbox | 26.1 | DR
+ADDON: System Identification Toolbox | 26.1 | ID
+ADDON: Fixed-Point Designer | 26.1 | PO
+ADDON: DSP System Toolbox | 26.1 | DS
+ADDON: Image Acquisition Toolbox | 26.1 | IA
+ADDON: Signal Processing Toolbox | 26.1 | SG
+ADDON: GPU Coder | 26.1 | GC
+ADDON: Simulink Design Verifier | 26.1 | DV
+ADDON: Medical Imaging Toolbox | 26.1 | DX
+ADDON: Partial Differential Equation Toolbox | 26.1 | PD
+ADDON: Wireless HDL Toolbox | 26.1 | LH
+ADDON: Embedded Coder | 26.1 | EC
+ADDON: Motor Control Blockset | 26.1 | MT
+ADDON: Spreadsheet Link | 26.1 | EL
+ADDON: HDL Verifier | 26.1 | ES
+ADDON: HDL Coder | 26.1 | HD
+ADDON: Econometrics Toolbox | 26.1 | ET
+ADDON: Lidar Toolbox | 26.1 | LP
+ADDON: Simulink FMU Builder | 26.1 | FB
+ADDON: Financial Toolbox | 26.1 | FI
+ADDON: Fuzzy Logic Toolbox | 26.1 | FL
+ADDON: Global Optimization Toolbox | 26.1 | GD
+ADDON: DSP HDL Toolbox | 26.1 | HS
+ADDON: Navigation Toolbox | 26.1 | NV
+ADDON: Instrument Control Toolbox | 26.1 | IC
+ADDON: Financial Instruments Toolbox | 26.1 | IT
+ADDON: Simscape Driveline | 26.1 | LD
+ADDON: Model-Based Calibration Toolbox | 26.1 | MB
+ADDON: MATLAB Coder | 26.1 | ME
+ADDON: MATLAB Compiler SDK | 26.1 | MJ
+ADDON: Model Predictive Control Toolbox | 26.1 | MP
+ADDON: MATLAB Report Generator | 26.1 | MR
+ADDON: Simscape Multibody | 26.1 | MS
+ADDON: Optimization Toolbox | 26.1 | OP
+ADDON: Industrial Communication Toolbox | 26.1 | OT
+ADDON: Simulink PLC Coder | 26.1 | PL
+ADDON: Predictive Maintenance Toolbox | 26.1 | PM
+ADDON: Simscape Electrical | 26.1 | PS
+ADDON: Powertrain Blockset | 26.1 | PW
+ADDON: Radar Toolbox | 26.1 | RA
+ADDON: RF Blockset | 26.1 | RB
+ADDON: Robust Control Toolbox | 26.1 | RC
+ADDON: RF Toolbox | 26.1 | RF
+ADDON: Raspberry Pi Blockset | 26.1 | RI
+ADDON: Risk Management Toolbox | 26.1 | RK
+ADDON: Reinforcement Learning Toolbox | 26.1 | RL
+ADDON: Robotics System Toolbox | 26.1 | RO
+ADDON: RF PCB Toolbox | 26.1 | RP
+ADDON: Requirements Toolbox | 26.1 | RQ
+ADDON: ROS Toolbox | 26.1 | RR
+ADDON: Simulink Coder | 26.1 | RT
+ADDON: SimBiology | 26.1 | SB
+ADDON: Simulink Control Design | 26.1 | SD
+ADDON: SimEvents | 26.1 | SE
+ADDON: Stateflow | 26.1 | SF
+ADDON: Simscape Fluids | 26.1 | SH
+ADDON: Satellite Communications Toolbox | 26.1 | SI
+ADDON: Simulink Compiler | 26.1 | SK
+ADDON: Simulink | 26.1 | SL
+ADDON: Symbolic Math Toolbox | 26.1 | SM
+ADDON: Simulink Design Optimization | 26.1 | SO
+ADDON: Signal Integrity Toolbox | 26.1 | SQ
+ADDON: Simulink Report Generator | 26.1 | SR
+ADDON: Simscape | 26.1 | SS
+ADDON: Statistics and Machine Learning Toolbox | 26.1 | ST
+ADDON: STM32 Microcontroller Blockset | 26.1 | SU
+ADDON: SerDes Toolbox | 26.1 | SX
+ADDON: Simulink Test | 26.1 | SZ
+ADDON: Text Analytics Toolbox | 26.1 | TA
+ADDON: MATLAB Test | 26.1 | TE
+ADDON: Sensor Fusion and Tracking Toolbox | 26.1 | TF
+ADDON: UAV Toolbox | 26.1 | UV
+ADDON: Vehicle Dynamics Blockset | 26.1 | VE
+ADDON: Vehicle Network Toolbox | 26.1 | VN
+ADDON: Computer Vision Toolbox | 26.1 | VP
+ADDON: Simulink 3D Animation | 26.1 | VR
+ADDON: Vision HDL Toolbox | 26.1 | VT
+ADDON: Simulink Check | 26.1 | VV
+ADDON: Wavelet Toolbox | 26.1 | WA
+ADDON: Wireless Testbench | 26.1 | WB
+ADDON: WLAN Toolbox | 26.1 | WL
+ADDON: Wireless Network Toolbox | 26.1 | WN
+ADDON: Simulink Desktop Real-Time | 26.1 | WT
+ADDON: Simulink Real-Time | 26.1 | XP
+ADDON: System Composer | 26.1 | ZC
+FUNC yolov8ObjectDetector         
+FUNC trainYOLOv8ObjectDetector    
+FUNC yolov4ObjectDetector         C:\Program Files\MATLAB\R2026a\toolbox\vision\vision\yolov4ObjectDetector.m
+FUNC trainYOLOv4ObjectDetector    C:\Program Files\MATLAB\R2026a\toolbox\vision\vision\trainYOLOv4ObjectDetector.m
+FUNC yoloxObjectDetector          
+FUNC trainYOLOXObjectDetector     
+FUNC trainYOLOv2ObjectDetector    C:\Program Files\MATLAB\R2026a\toolbox\vision\vision\trainYOLOv2ObjectDetector.m
+FUNC imagePretrainedNetwork       C:\Program Files\MATLAB\R2026a\toolbox\nnet\cnn\imagePretrainedNetwork.m
+FUNC squeezenet                   C:\Program Files\MATLAB\R2026a\toolbox\nnet\cnn\squeezenet.m
+FUNC resnet18                     C:\Program Files\MATLAB\R2026a\toolbox\nnet\cnn\spkgs\resnet18.m
+FUNC mobilenetv2                  C:\Program Files\MATLAB\R2026a\toolbox\nnet\cnn\spkgs\mobilenetv2.m
+FUNC googlenet                    C:\Program Files\MATLAB\R2026a\toolbox\nnet\cnn\spkgs\googlenet.m
+FUNC imsegsam                     C:\Program Files\MATLAB\R2026a\toolbox\images\images\imsegsam.m
+FUNC segmentAnythingModel         C:\Program Files\MATLAB\R2026a\toolbox\images\images\segmentAnythingModel.m
+FUNC trainnet                     C:\Program Files\MATLAB\R2026a\toolbox\nnet\deeptrain\trainnet.m
+FUNC trainNetwork                 C:\Program Files\MATLAB\R2026a\toolbox\nnet\cnn\trainNetwork.m
+FUNC fitcecoc                     C:\Program Files\MATLAB\R2026a\toolbox\stats\classreg\fitcecoc.m
+FUNC fitcsvm                      C:\Program Files\MATLAB\R2026a\toolbox\stats\classreg\fitcsvm.m
+FUNC evaluateObjectDetection      C:\Program Files\MATLAB\R2026a\toolbox\shared\visionpointcloud\evaluateObjectDetection.m
+FUNC bboxOverlapRatio             C:\Program Files\MATLAB\R2026a\toolbox\shared\visionpointcloud\bboxOverlapRatio.m
+CPU cores: 8

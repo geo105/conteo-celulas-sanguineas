@@ -1,0 +1,21 @@
+\begin{table}[t]
+\caption{Plaquetas con \emph{top-hat} negro (validación; 4 mejores de 12 variantes) y su efecto en prueba}
+\label{tab:tophat}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Variante & $P$ & $R$ & $F_1$ \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Validación (252 frotis)}} \\
+Sin \emph{top-hat} & 0,65 & 0,59 & 0,62 \\
+\emph{Top-hat} radio 7, $k=10$, $b_{\min}=-14$ & 0,61 & 0,63 & 0,62 \\
+\emph{Top-hat} radio 7, $k=10$, $b_{\min}=-10$ & 0,57 & 0,63 & 0,60 \\
+\emph{Top-hat} radio 7, $k=7$, $b_{\min}=-14$ & 0,57 & 0,62 & 0,59 \\
+\emph{Top-hat} radio 7, $k=4$, $b_{\min}=-14$ & 0,54 & 0,62 & 0,58 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Prueba (126 frotis)}} \\
+Sin \emph{top-hat} & 0,70 & 0,61 & 0,65 \\
+\emph{Top-hat} radio 7, $k=10$, $b_{\min}=-14$ & 0,54 & 0,63 & 0,58 \\
+\bottomrule
+\end{tabular}
+\end{table}

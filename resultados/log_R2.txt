@@ -1,0 +1,12 @@
+Live Script: G8_Proyecto_Final.mlx
+Live Script: E1_clasico_txl.mlx
+Live Script: E2_yolo_entrenar.mlx
+Live Script: E3_yolo_evaluar.mlx
+Live Script: E4_wbc_clasico.mlx
+Live Script: E5_wbc_cnn.mlx
+Live Script: E6_sistema_completo.mlx
+Live Script: E7_imagenes_diagrama.mlx
+Live Script: E8_plaquetas_tophat.mlx
+Live Script principal ejecutado y guardado con resultados.
+Exportado: informe/G8_Proyecto_Final.html y .pdf
+R_exportar listo

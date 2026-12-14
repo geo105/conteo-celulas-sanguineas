@@ -1,0 +1,153 @@
+
+function openAsLiveCode(plainCode)
+% openAsLiveCode - Converts a string of plain MATLAB code to an unsaved 
+% buffer in the Live Editor. Converts publishing markup to WYSIWYG. 
+% Automatically indents the code according to the user's preferences. If 
+% the Live Editor is not supported, defaults to opening the plain code.
+%
+%   Examples:
+%
+%       % Convert a file
+%       sourceCode = fileread('myfunc.m');
+%       matlab.internal.liveeditor.openAsLiveCode(sourceCode);
+%
+%       % Convert a character vector
+%       sourceCode = ['%% A script' 10 'x = 123;'];
+%       matlab.internal.liveeditor.openAsLiveCode(sourceCode);
+%
+%       % Convert a string
+%       sourceCode = "x = 123" + char(10) + "y = 456";
+%       matlab.internal.liveeditor.openAsLiveCode(sourceCode);
+%
+% See https://www.mathworks.com/help/matlab/matlab_prog/marking-up-matlab-comments-for-publishing.html
+% for information on supported markup that will convert to rich text.
+
+%   Copyright 2017-2021 The MathWorks, Inc.
+
+assert(matlab.desktop.editor.isEditorAvailable, ...
+        message('MATLAB:Editor:Document:NotAvailable'));
+
+% Support strings
+plainCode = convertStringsToChars(plainCode);
+
+% Automatically indent the code
+plainCode = indentcode(plainCode);
+
+if matlab.desktop.editor.internal.useJavaScriptBackEnd
+	data.source = plainCode;
+	data.target = tempdir;
+	data.sourceType = "content";
+	data.writeToDisk = false;
+
+	connector.ensureServiceOn;
+	message.publish("/mlx/service/convertContentRequest_cpp", data);
+    return;
+end
+
+% Check that Live Editor and live functions are enabled
+if (com.mathworks.mde.liveeditor.LiveEditorApplication.isPlatformSupported)
+    mf = com.mathworks.mlservices.MatlabDesktopServices.getDesktop().getMainFrame();
+    com.mathworks.mde.liveeditor.LiveEditorApplication.getInstance().openAsLiveCode(mf, plainCode);
+else
+    % If not, open the plain code buffer
+    matlab.desktop.editor.newDocument(plainCode);
+end
+
+function openAndSave(sourceFileName, destinationFile)
+% openAndSave - Opens a source MATLAB code file and save as MATLAB Live Code file
+%
+%   openAndSave(sourceFileName, destinationFile) - open the source MATLAB code file
+%   and saves to the destination Live Code file
+%
+%   Example:
+%
+%       matlab.internal.liveeditor.openAndSave(sourceFileName, destinationFile);
+
+%   Copyright 2014-2023 The MathWorks, Inc.
+
+validateattributes(sourceFileName, {'char'}, {'nonempty'}, mfilename, 'sourceFileName', 1)
+
+validateattributes(destinationFile, {'char'}, {'nonempty'}, mfilename, 'destinationFile', 2)
+
+destinationFile = matlab.internal.liveeditor.LiveEditorUtilities.resolveFileName(destinationFile);
+if ~matlab.desktop.editor.EditorUtils.isLiveCodeFile(destinationFile)
+    error('matlab:internal:liveeditor:save', 'Destination file must be a Live Code file.');
+end
+
+sourceFileName = matlab.internal.liveeditor.LiveEditorUtilities.resolveFileName(sourceFileName);
+if ~isfile(sourceFileName)
+    error('matlab:internal:liveeditor:open', 'The file "%s" must exist.', sourceFileName);
+end
+
+if matlab.desktop.editor.EditorUtils.isLiveCodeFile(sourceFileName)
+    [status, msg, msgId] = copyfile(sourceFileName, destinationFile, 'f');
+    assert(status == 1, msgId, strrep(msg, '\', '\\'));
+    attribs = '+w';
+    if ispc
+        attribs = strcat(attribs, ' -h');
+    end
+    fileattrib(destinationFile, attribs);
+else
+    fileModel = matlab.internal.livecode.FileModel.convertFileToLiveCode(sourceFileName, destinationFile);
+    assert(~isempty(fileModel), message('MATLAB:Editor:Document:SaveFailedUnknown', destinationFile));
+end
+end
+
+function obj = createLiveScript(fullfilePath)
+% createLiveScript - Creates an empty live script file with the given
+% fullfilePath
+%
+%   createLiveScript(fullfilePath) - Creates a empty live script given a
+%   full file path. Returns a struct with the following fields
+%   status - false, if the file already exists on disk, or 
+%   if the file creation fails, true otherwise
+%   error - an error message in case the file creation fails
+%
+%   Example:
+%       matlab.internal.liveeditor.createLiveScript('foo.mlx');
+%   creates an empty live script, named foo.mlx, in the current working directory.
+
+%   Copyright 2019-2022 The MathWorks, Inc.
+
+    obj.status = true;
+    obj.error = "";
+    if(isfile(fullfilePath))
+        obj.status = false;
+        obj.error = "File exists on disk";
+    end
+    fm = matlab.internal.livecode.FileModel.createEmptyLiveCodeFile(fullfilePath);
+    if(isempty(fm))
+        obj.status = false;
+        obj.error = "Error while creating live script. This could be due to the target location not being writable.";
+    end
+end
+
+function executionTime = executeAndSave(fileName)
+% executeAndSave - executes and saves the file
+%
+%   executeAndSave(fileName) - executes the Live Code file and saves the results into
+%   the Live Code file 
+%
+%   Example:
+%
+%       matlab.internal.liveeditor.executeAndSave(liveCodeFileName);
+
+%   Copyright 2014-2023 The MathWorks, Inc.
+
+validateattributes(fileName, {'char'}, {'nonempty'}, mfilename, 'FileName', 1)
+
+if ~(matlab.desktop.editor.EditorUtils.isLiveCodeFile(fileName))
+    error('matlab:internal:liveeditor:executeAndSave', 'FileName must be a MLX file.');
+end
+
+fileName = matlab.internal.liveeditor.LiveEditorUtilities.resolveFileName(fileName);
+if ~isfile(fileName)
+    error('matlab:internal:liveeditor:open', 'The file "%s" must exist.', fileName);
+end
+
+editorObj = matlab.desktop.editor.openDocument(fileName, 'Visible', 0);
+cleanup = onCleanup(@() editorObj.closeNoPrompt);
+fileNameToExecute = editorObj.Filename;
+executionTime = matlab.internal.liveeditor.LiveEditorUtilities.execute(editorObj.Editor.RtcId, fileNameToExecute);
+editorObj.save;
+end

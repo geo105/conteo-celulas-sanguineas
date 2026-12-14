@@ -1,0 +1,12 @@
+wbcExacto = 0.9478
+rbcRecallO = 0.8188
+rbcRecallK = 0.8424
+rbcMediaGT = 11.4148
+rbcMediaO = 17.0522
+rbcMediaK = 20.8984
+pltPrec = 0.7597
+pltRecall = 0.6482
+nImagenes = 364.0000
+diceMedia = 0.9648
+diceMediana = 0.9756
+exactitud = 0.7200

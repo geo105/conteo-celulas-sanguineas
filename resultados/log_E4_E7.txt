@@ -1,0 +1,102 @@
+Entrenamiento 633 | prueba 267 leucocitos
+Error using strlength
+First argument must be text.
+
+Error in leerRecorteWBC (line 13)
+    elseif strlength(fila.mascara) > 0
+           ^^^^^^^^^^^^^^^^^^^^^^^
+Error in E4_wbc_clasico (line 34)
+    lab = rgb2lab(im2double(leerRecorteWBC(T(k,:), dirDatos, lado)));
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error using strlength
+First argument must be text.
+
+Error in leerRecorteWBC (line 13)
+    elseif strlength(fila.mascara) > 0
+           ^^^^^^^^^^^^^^^^^^^^^^^
+Error in E5_wbc_cnn (line 17)
+for i = 1:n, X(:,:,:,i) = leerRecorteWBC(T(i,:), dirDatos, lado); end
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error using load
+Unable to find file or directory "C:\trabajosU\Procesamiento de Imágenes
+Digitales\Proyecto_G8_Globulos\modelos\cnn_wbc.mat".
+
+Error in E6_sistema_completo (line 11)
+load(fullfile(raiz, 'modelos', 'cnn_wbc.mat'), 'red', 'tipos')
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Frotis 410: RBC 28, WBC 1, plaquetas 2
+Error using load
+Unable to find file or directory "C:\trabajosU\Procesamiento de Imágenes
+Digitales\Proyecto_G8_Globulos\resultados\wbc_clasico.mat".
+
+Error in E7_imagenes_diagrama (line 37)
+load(fullfile(raiz, 'resultados', 'wbc_clasico.mat'), 'refW')
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Entrenamiento 633 | prueba 267 leucocitos
+100/900 (33 s)
+200/900 (64 s)
+300/900 (95 s)
+400/900 (125 s)
+500/900 (156 s)
+600/900 (189 s)
+700/900 (223 s)
+800/900 (256 s)
+900/900 (284 s)
+Exactitud en prueba: distancia mínima 59.9 % | SVM lineal 81.6 %
+Dice núcleo 0.924 | Dice célula 0.784 (CellaVision + Jiangxi)
+          <strong>metodo</strong>             <strong>fuente</strong>         <strong>n</strong>     <strong>exactitud</strong>
+    <strong>__________________</strong>    <strong>_____________</strong>    <strong>___</strong>    <strong>_________</strong>
+
+    "Distancia mínima"    "PBC"            147     0.59864 
+    "Distancia mínima"    "CellaVision"     28     0.39286 
+    "Distancia mínima"    "Jiangxi"         92     0.66304 
+    "Distancia mínima"    "Todas"          267     0.59925 
+    "SVM lineal"          "PBC"            147     0.89116 
+    "SVM lineal"          "CellaVision"     28     0.46429 
+    "SVM lineal"          "Jiangxi"         92     0.80435 
+    "SVM lineal"          "Todas"          267     0.81648 
+
+E4 listo
+    Iteration    Epoch    TimeElapsed    LearnRate    TrainingLoss
+    _________    _____    ___________    _________    ____________
+            1        1       00:00:03       0.0001          3.8211
+           20        2       00:00:07       0.0001          1.2946
+           40        3       00:00:09       0.0001          1.1352
+           60        4       00:00:11       0.0001         0.44698
+           80        5       00:00:13       0.0001         0.52919
+          100        6       00:00:15       0.0001         0.31913
+          120        7       00:00:16       0.0001         0.28616
+          140        8       00:00:18       0.0001          0.2509
+          160        9       00:00:20       0.0001         0.21449
+          180       10       00:00:21       0.0001        0.086273
+          200       11       00:00:23       0.0001         0.18336
+          220       12       00:00:25       0.0001         0.11719
+          240       13       00:00:27       0.0001         0.16513
+          260       14       00:00:28       0.0001         0.32559
+          280       15       00:00:30       0.0001         0.16769
+          300       16       00:00:32       0.0001         0.23112
+          320       17       00:00:34       0.0001         0.11867
+          340       18       00:00:35       0.0001          0.2936
+          360       19       00:00:37       0.0001         0.16254
+          380       20       00:00:39       0.0001         0.13217
+Training stopped: Max epochs completed
+CNN (SqueezeNet, transfer learning): exactitud en prueba 92.9 % | entrenamiento 0.8 min
+         <strong>metodo</strong>            <strong>fuente</strong>         <strong>n</strong>     <strong>exactitud</strong>
+    <strong>________________</strong>    <strong>_____________</strong>    <strong>___</strong>    <strong>_________</strong>
+
+    "CNN SqueezeNet"    "PBC"            147     0.96599 
+    "CNN SqueezeNet"    "CellaVision"     28     0.82143 
+    "CNN SqueezeNet"    "Jiangxi"         92     0.90217 
+    "CNN SqueezeNet"    "Todas"          267     0.92884 
+
+E5 listo
+Sistema completo: 0.46 s por frotis
+Tipo correcto en 40 de 50 frotis de PBC (80.0 %)
+E6 listo
+Frotis 410: RBC 28, WBC 1, plaquetas 2
+E7 listo
+BCCD (2eaeaa882c9555ec971c1c85979dd9c0.png): anotado RBC 26 WBC 1 PLT 1 | clásico 27 1 1 | YOLO 28 1 1
+BCDD (940b907e4df95624a2ab11407a289ebb.png): anotado RBC 23 WBC 1 PLT 0 | clásico 19 1 0 | YOLO 21 1 0
+PBC (1299047edeb15e2581d9680aaa667d5d.png): anotado RBC 22 WBC 3 PLT 1 | clásico 12 1 2 | YOLO 11 1 1
+Raabin (adb4b23464d55b13bb2a264cc866ce19.png): anotado RBC 20 WBC 1 PLT 0 | clásico 19 1 0 | YOLO 19 1 0
+E7b listo

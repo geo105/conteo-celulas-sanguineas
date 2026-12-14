@@ -1,0 +1,5 @@
+metodo,fuente,n,exactitud
+CNN SqueezeNet,PBC,147,0.965986394557823
+CNN SqueezeNet,CellaVision,28,0.821428571428571
+CNN SqueezeNet,Jiangxi,92,0.902173913043478
+CNN SqueezeNet,Todas,267,0.928838951310861

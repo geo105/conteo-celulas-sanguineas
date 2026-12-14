@@ -1,0 +1,32 @@
+Validación: 324 s
+              <strong>variante</strong>              <strong>anotadas</strong>    <strong>detectadas</strong>    <strong>aciertos</strong>    <strong>precision</strong>    <strong>recall</strong>       <strong>F1</strong>   
+    <strong>____________________________</strong>    <strong>________</strong>    <strong>__________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_______</strong>    <strong>_______</strong>
+
+    "Sin top-hat"                     112          101           66        0.65347     0.58929    0.61972
+    "Top-hat r=7, k=4, b*<-10"        112          156           73        0.46795     0.65179    0.54478
+    "Top-hat r=10, k=4, b*<-10"       112          200           74           0.37     0.66071    0.47436
+    "Top-hat r=7, k=7, b*<-10"        112          133           70        0.52632       0.625    0.57143
+    "Top-hat r=10, k=7, b*<-10"       112          205           74        0.36098     0.66071    0.46688
+    "Top-hat r=7, k=10, b*<-10"       112          124           71        0.57258     0.63393    0.60169
+    "Top-hat r=10, k=10, b*<-10"      112          191           72        0.37696     0.64286    0.47525
+    "Top-hat r=7, k=4, b*<-14"        112          127           69        0.54331     0.61607    0.57741
+    "Top-hat r=10, k=4, b*<-14"       112          145           71        0.48966     0.63393    0.55253
+    "Top-hat r=7, k=7, b*<-14"        112          121           69        0.57025     0.61607    0.59227
+    "Top-hat r=10, k=7, b*<-14"       112          139           71        0.51079     0.63393    0.56574
+    "Top-hat r=7, k=10, b*<-14"       112          117           71        0.60684     0.63393    0.62009
+    "Top-hat r=10, k=10, b*<-14"      112          137           71        0.51825     0.63393    0.57028
+
+Mejor top-hat en validación: Top-hat r=7, k=10, b*<-14 (F1 0.620) vs sin top-hat (F1 0.620)
+             <strong>variante</strong>              <strong>anotadas</strong>    <strong>detectadas</strong>    <strong>aciertos</strong>    <strong>precision</strong>    <strong>recall</strong>       <strong>F1</strong>   
+    <strong>___________________________</strong>    <strong>________</strong>    <strong>__________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_______</strong>    <strong>_______</strong>
+
+    "Sin top-hat"                     49           43           30        0.69767     0.61224    0.65217
+    "Top-hat r=7, k=10, b*<-14"       49           57           31        0.54386     0.63265    0.58491
+
+E8 listo
+Error using matlab.internal.liveeditor.openAndConvert (line 19)
+Destination file must not be a Live Code file.
+
+Error in R_exportar (line 14)
+    matlab.internal.liveeditor.openAndConvert(char(fullfile(aqui, f + ".m")), char(fullfile(dirLive, f + ".mlx")));
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

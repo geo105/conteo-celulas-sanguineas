@@ -1,0 +1,9 @@
+metodo,fuente,n,exactitud
+Distancia mínima,PBC,147,0.598639455782313
+Distancia mínima,CellaVision,28,0.392857142857143
+Distancia mínima,Jiangxi,92,0.66304347826087
+Distancia mínima,Todas,267,0.599250936329588
+SVM lineal,PBC,147,0.891156462585034
+SVM lineal,CellaVision,28,0.464285714285714
+SVM lineal,Jiangxi,92,0.804347826086957
+SVM lineal,Todas,267,0.816479400749064

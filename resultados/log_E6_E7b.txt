@@ -1,0 +1,11 @@
+Sistema completo: 0.53 s por frotis
+Tipo correcto en 40 de 50 frotis de PBC (80.0 %)
+Con la caja de YOLO: tipo correcto en 48 de 50 frotis de PBC (96.0 %)
+E6 listo
+Frotis 410: RBC 28, WBC 1, plaquetas 2
+E7 listo
+BCCD (13cd097a957e573b84aee503a173dd94.png): anotado RBC 20 WBC 1 PLT 1 | clásico 17 1 1 | YOLO 25 1 1
+BCDD (0c4de1877622533984edd9e5e3108a78.png): anotado RBC 15 WBC 1 PLT 0 | clásico 14 1 0 | YOLO 16 1 0
+PBC (00bb17f0c091599da3f97aeeef49bec6.png): anotado RBC 12 WBC 1 PLT 0 | clásico 18 1 0 | YOLO 12 1 0
+Raabin (21553252783c5c7d85dd88ef6fd16883.png): anotado RBC 11 WBC 1 PLT 0 | clásico 10 1 0 | YOLO 11 1 0
+E7b listo

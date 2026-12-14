@@ -1,0 +1,151 @@
+Validación: 268 s
+              <strong>variante</strong>              <strong>anotadas</strong>    <strong>detectadas</strong>    <strong>aciertos</strong>    <strong>precision</strong>    <strong>recall</strong>       <strong>F1</strong>   
+    <strong>____________________________</strong>    <strong>________</strong>    <strong>__________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_______</strong>    <strong>_______</strong>
+
+    "Sin top-hat"                     112          101           66        0.65347     0.58929    0.61972
+    "Top-hat r=7, k=4, b*<-18"        112          112           71        0.63393     0.63393    0.63393
+    "Top-hat r=10, k=4, b*<-18"       112          112           71        0.63393     0.63393    0.63393
+    "Top-hat r=7, k=7, b*<-18"        112          112           71        0.63393     0.63393    0.63393
+    "Top-hat r=10, k=7, b*<-18"       112          112           71        0.63393     0.63393    0.63393
+    "Top-hat r=7, k=10, b*<-18"       112          112           71        0.63393     0.63393    0.63393
+    "Top-hat r=10, k=10, b*<-18"      112          112           71        0.63393     0.63393    0.63393
+    "Top-hat r=7, k=4, b*<-22"        112          111           71        0.63964     0.63393    0.63677
+    "Top-hat r=10, k=4, b*<-22"       112          111           71        0.63964     0.63393    0.63677
+    "Top-hat r=7, k=7, b*<-22"        112          111           71        0.63964     0.63393    0.63677
+    "Top-hat r=10, k=7, b*<-22"       112          111           71        0.63964     0.63393    0.63677
+    "Top-hat r=7, k=10, b*<-22"       112          111           71        0.63964     0.63393    0.63677
+    "Top-hat r=10, k=10, b*<-22"      112          111           71        0.63964     0.63393    0.63677
+
+Mejor top-hat en validación: Top-hat r=7, k=4, b*<-22 (F1 0.637) vs sin top-hat (F1 0.620)
+             <strong>variante</strong>             <strong>anotadas</strong>    <strong>detectadas</strong>    <strong>aciertos</strong>    <strong>precision</strong>    <strong>recall</strong>       <strong>F1</strong>   
+    <strong>__________________________</strong>    <strong>________</strong>    <strong>__________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_______</strong>    <strong>_______</strong>
+
+    "Sin top-hat"                    49           43           30        0.69767     0.61224    0.65217
+    "Top-hat r=7, k=4, b*<-22"       49           49           31        0.63265     0.63265    0.63265
+
+E8 listo
+MATLAB 26.1.0.3251617 (R2026a) Update 2 · GPU: NVIDIA GeForce RTX 4060 Laptop GPU
+     <strong>fuente</strong>     <strong>test</strong>    <strong>train</strong>    <strong>val</strong>
+    <strong>________</strong>    <strong>____</strong>    <strong>_____</strong>    <strong>___</strong>
+
+    "BCCD"       18      101     41 
+    "BCDD"       14       70     16 
+    "PBC"        50      353     97 
+    "Raabin"     44      358     98 
+
+Cajas anotadas: WBC 1298 | RBC 16302 | PLT 543 | total 18143
+       <strong>tipo</strong>       <strong>CellaVision</strong>    <strong>Jiangxi</strong>    <strong>PBC</strong>
+    <strong>__________</strong>    <strong>___________</strong>    <strong>_______</strong>    <strong>___</strong>
+
+    Neutrófilo        33           176      100
+    Linfocito         37            53      100
+    Monocito          15            48      100
+    Eosinófilo        12            22      100
+    Basófilo           3             1      100
+
+     <strong>fuente</strong>     <strong>factorEscala</strong>
+    <strong>________</strong>    <strong>____________</strong>
+
+    "BCCD"              1   
+    "BCDD"         1.6949   
+    "PBC"          1.3333   
+    "Raabin"      0.76923   
+
+Clásico: 0.33 s por frotis (CPU)
+    <strong>clase</strong>    <strong>anotados</strong>    <strong>detectados</strong>    <strong>precision</strong>    <strong>recall</strong>       <strong>F1</strong>         <strong>MAE</strong>   
+    <strong>_____</strong>    <strong>________</strong>    <strong>__________</strong>    <strong>_________</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>________</strong>
+
+    "WBC"       133          132        0.97727     0.96992    0.97358    0.055556
+    "RBC"      1699         1716        0.82226     0.83049    0.82635       2.627
+    "PLT"        49           43        0.69767     0.61224    0.65217     0.25397
+
+     <strong>fuente</strong>     <strong>clase</strong>    <strong>Clásico (completo)</strong>    <strong>Clásico (sin color)</strong>    <strong>Clásico (sin escala)</strong>
+    <strong>________</strong>    <strong>_____</strong>    <strong>__________________</strong>    <strong>___________________</strong>    <strong>____________________</strong>
+
+    "BCCD"      "WBC"               1                0.97297                      1       
+    "BCCD"      "RBC"         0.82011                0.82243                0.82011       
+    "BCDD"      "WBC"               1                      1                      1       
+    "BCDD"      "RBC"         0.76782                0.73861                0.62125       
+    "PBC"       "WBC"         0.95413                0.95413                0.96364       
+    "PBC"       "RBC"          0.8392                0.82881                0.84252       
+    "Raabin"    "WBC"         0.97826                0.92784                0.95745       
+    "Raabin"    "RBC"         0.84096                0.84061                0.83987       
+    "Todas"     "WBC"         0.97358                0.95203                0.97015       
+    "Todas"     "RBC"         0.82635                0.81945                0.81235       
+
+              <strong>variante</strong>              <strong>anotadas</strong>    <strong>detectadas</strong>    <strong>aciertos</strong>    <strong>precision</strong>    <strong>recall</strong>       <strong>F1</strong>   
+    <strong>____________________________</strong>    <strong>________</strong>    <strong>__________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_______</strong>    <strong>_______</strong>
+
+    "Sin top-hat"                     112          101           66        0.65347     0.58929    0.61972
+    "Top-hat r=7, k=4, b*<-18"        112          112           71        0.63393     0.63393    0.63393
+    "Top-hat r=10, k=4, b*<-18"       112          112           71        0.63393     0.63393    0.63393
+    "Top-hat r=7, k=7, b*<-18"        112          112           71        0.63393     0.63393    0.63393
+    "Top-hat r=10, k=7, b*<-18"       112          112           71        0.63393     0.63393    0.63393
+    "Top-hat r=7, k=10, b*<-18"       112          112           71        0.63393     0.63393    0.63393
+    "Top-hat r=10, k=10, b*<-18"      112          112           71        0.63393     0.63393    0.63393
+    "Top-hat r=7, k=4, b*<-22"        112          111           71        0.63964     0.63393    0.63677
+    "Top-hat r=10, k=4, b*<-22"       112          111           71        0.63964     0.63393    0.63677
+    "Top-hat r=7, k=7, b*<-22"        112          111           71        0.63964     0.63393    0.63677
+    "Top-hat r=10, k=7, b*<-22"       112          111           71        0.63964     0.63393    0.63677
+    "Top-hat r=7, k=10, b*<-22"       112          111           71        0.63964     0.63393    0.63677
+    "Top-hat r=10, k=10, b*<-22"      112          111           71        0.63964     0.63393    0.63677
+
+             <strong>variante</strong>             <strong>anotadas</strong>    <strong>detectadas</strong>    <strong>aciertos</strong>    <strong>precision</strong>    <strong>recall</strong>       <strong>F1</strong>   
+    <strong>__________________________</strong>    <strong>________</strong>    <strong>__________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_______</strong>    <strong>_______</strong>
+
+    "Sin top-hat"                    49           43           30        0.69767     0.61224    0.65217
+    "Top-hat r=7, k=4, b*<-22"       49           49           31        0.63265     0.63265    0.63265
+
+Cajas ancla [alto ancho] en px (entrada 512 × 512):
+   224   210
+   118   139
+   130   111
+   106   109
+   112    76
+    63    86
+
+Umbral por clase: WBC 0.40 | RBC 0.20 | PLT 0.65
+YOLO v4: 0.052 s por frotis (GPU)
+    <strong>clase</strong>    <strong>anotados</strong>    <strong>detectados</strong>    <strong>precision</strong>    <strong>recall</strong>       <strong>F1</strong>         <strong>MAE</strong>   
+    <strong>_____</strong>    <strong>________</strong>    <strong>__________</strong>    <strong>_________</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>________</strong>
+
+    "WBC"       133          131              1     0.98496    0.99242    0.015873
+    "RBC"      1699         1726        0.94322     0.95821    0.95066     0.84921
+    "PLT"        49           51        0.90196     0.93878       0.92    0.063492
+
+    <strong>clase</strong>    <strong>F1_clasico</strong>    <strong>IC_inf_cl</strong>    <strong>IC_sup_cl</strong>    <strong>F1_YOLO</strong>    <strong>IC_inf_yo</strong>    <strong>IC_sup_yo</strong>      <strong>dif</strong>        <strong>dif_inf</strong>     <strong>dif_sup</strong> 
+    <strong>_____</strong>    <strong>__________</strong>    <strong>_________</strong>    <strong>_________</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>_________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>________</strong>
+
+    "WBC"     0.97358       0.94946      0.99234     0.99242     0.97727            1     0.018624    0.0038451    0.036789
+    "RBC"     0.82635       0.80418      0.84651     0.95066     0.94028      0.96069      0.12482      0.10415      0.1453
+    "PLT"     0.65217       0.52016         0.75        0.92     0.83784      0.97561      0.27011      0.16065     0.38661
+
+Dice medio vs. experto (CellaVision + Jiangxi, n = 400): núcleo 0.924 · célula 0.784
+  Columns 1 through 6
+
+    "Núcleo/célula"    "Solidez núcleo"    "Nº lóbulos"    "Excentricidad"    "Circularidad"    "a* citoplasma"
+
+  Columns 7 through 12
+
+    "b* citoplasma"    "L* citoplasma"    "Textura citoplasma"    "b* núcleo"    "L* núcleo"    "Textura núcleo"
+
+Entrenamiento 633 · prueba 267 leucocitos
+       <strong>fuente</strong>         <strong>n</strong>     <strong>distanciaMinima</strong>    <strong>SVMlineal</strong>      <strong>CNN</strong>  
+    <strong>_____________</strong>    <strong>___</strong>    <strong>_______________</strong>    <strong>_________</strong>    <strong>_______</strong>
+
+    "PBC"            147        0.59864         0.89116     0.96599
+    "CellaVision"     28        0.39286         0.46429     0.82143
+    "Jiangxi"         92        0.66304         0.80435     0.90217
+    "Todas"          267        0.59925         0.81648     0.92884
+
+Solo acierta SVM: 9 · solo acierta CNN: 39 · chi2 = 17.52 · p = 2.8e-05
+Tipo correcto: recorte clásico 40/50 · recorte YOLO 48/50
+        <strong>tipo</strong>        <strong>realPct</strong>    <strong>predichoPct</strong>    <strong>predichoYOLOPct</strong>
+    <strong>____________</strong>    <strong>_______</strong>    <strong>___________</strong>    <strong>_______________</strong>
+
+    "Neutrófilo"      16           34               14       
+    "Linfocito"       16           14               14       
+    "Monocito"        24           22               26       
+    "Eosinófilo"      20           12               20       
+    "Basófilo"        24           18               26       
+

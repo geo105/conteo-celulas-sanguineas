@@ -1,0 +1,23 @@
+\begin{table}[t]
+\caption{Conteo en 126 frotis de prueba (4 fuentes). F1 con IC del 95\,\% por \emph{bootstrap}}
+\label{tab:conteo}
+\centering\small\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Célula & Método & $P$ & $R$ & $F_1$ [IC 95\,\%] & MAE \\
+\midrule
+\multirow{3}{*}{Leucocitos} & Clásico & 0,98 & 0,97 & 0,97 [0,95; 0,99] & 0,06 \\
+ & YOLO v4 & 1,00 & 0,98 & \textbf{0,99} [0,98; 1,00] & 0,02 \\
+ & \multicolumn{3}{l}{\footnotesize diferencia YOLO$-$clásico} & 0,02 [0,00; 0,04] & \\
+\midrule
+\multirow{3}{*}{Glóbulos rojos} & Clásico & 0,82 & 0,83 & 0,83 [0,80; 0,85] & 2,63 \\
+ & YOLO v4 & 0,94 & 0,96 & \textbf{0,95} [0,94; 0,96] & 0,85 \\
+ & \multicolumn{3}{l}{\footnotesize diferencia YOLO$-$clásico} & 0,12 [0,10; 0,15] & \\
+\midrule
+\multirow{3}{*}{Plaquetas} & Clásico & 0,70 & 0,61 & 0,65 [0,52; 0,75] & 0,25 \\
+ & YOLO v4 & 0,90 & 0,94 & \textbf{0,92} [0,84; 0,98] & 0,06 \\
+ & \multicolumn{3}{l}{\footnotesize diferencia YOLO$-$clásico} & 0,27 [0,16; 0,39] & \\
+\bottomrule
+\end{tabular}
+\\[2pt]\parbox{\columnwidth}{\footnotesize Anotados: 133 leucocitos, 1\,699 glóbulos rojos y 49 plaquetas. MAE: error absoluto medio del conteo por frotis.}
+\end{table}

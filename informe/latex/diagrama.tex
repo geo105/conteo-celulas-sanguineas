@@ -1,0 +1,36 @@
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+  font=\footnotesize, >={Latex[length=2mm]},
+  caja/.style={draw=#1, line width=0.8pt, rounded corners=2pt, align=center, fill=white, inner sep=3pt, minimum height=1.05cm},
+  flecha/.style={->, line width=0.7pt, draw=#1},
+  etq/.style={font=\scriptsize\itshape, text=black!60}
+]
+% entrada
+\node[draw=black!40, minimum width=1.5cm, minimum height=1.5cm, inner sep=0, align=center] (in) at (0,0) {\includegraphics[width=1.45cm]{fig/entrada.png}};
+\node[below=1pt of in, align=center, font=\scriptsize] {Frotis RGB\\(4 microscopios)};
+% fila clásica
+\node[caja=clasico, text width=2.4cm] (prep) at (3.0,1.25) {\textbf{1 · Preparar}\\Reinhard (CIELAB)\\escala: RBC $\approx$ 100\,px};
+\node[caja=clasico, text width=3.5cm, minimum height=0.8cm] (wbc) at (6.9,1.8) {\textbf{2 · WBC y plaquetas}\\$b^*<-18$, cierre, \texttt{imfill}, 4 reglas};
+\node[caja=clasico, text width=3.5cm, minimum height=0.8cm] (rbc) at (6.9,0.7) {\textbf{3 · Glóbulos rojos}\\Otsu en $a^*$, morfología, \emph{watershed}};
+\node[caja=leuco, text width=4.0cm] (tipo) at (11.9,1.25) {\textbf{4 · Tipo de leucocito}\\núcleo: \emph{k-means} en $b^*$\\citoplasma: \emph{k-means} en $L^*a^*b^*$\\12 características $\rightarrow$ SVM};
+% fila DL
+\node[caja=dl, text width=2.4cm] (aum) at (3.0,-1.45) {\textbf{Aumento}\\color y reflejos\\(solo al entrenar)};
+\node[caja=dl, text width=3.5cm] (yolo) at (6.9,-1.45) {\textbf{YOLO v4 + SqueezeNet}\\cajas WBC, RBC y PLT\\en una sola pasada};
+\node[caja=dl, text width=4.0cm] (cnn) at (11.9,-1.45) {\textbf{CNN SqueezeNet}\\\emph{transfer learning}\\5 tipos de leucocito};
+% salida
+\node[draw=oscuro, fill=oscuro, text=white, rounded corners=2pt, text width=2.1cm, align=center, minimum height=3.9cm] (out) at (15.9,-0.1) {\textbf{Salida}\\[3pt] N.º de RBC,\\WBC y PLT\\[3pt] tipo de cada\\leucocito\\[3pt] \textbf{fórmula}\\\textbf{leucocitaria (\%)}};
+% etiquetas de fila
+\node[anchor=west, font=\scriptsize\bfseries, text=clasico] at (1.65,2.55) {MÉTODO CLÁSICO (TÉCNICAS DEL CURSO)};
+\node[anchor=west, font=\scriptsize\bfseries, text=dl] at (1.65,-0.55) {APRENDIZAJE PROFUNDO};
+% flechas
+\draw[flecha=black!50] (in.east) -- ++(0.2,0) |- (prep.west);
+\draw[flecha=black!50] (in.east) -- ++(0.2,0) |- (aum.west);
+\draw[flecha=clasico] (prep.east) -- ++(0.2,0) |- (wbc.west);
+\draw[flecha=clasico] (prep.east) -- ++(0.2,0) |- (rbc.west);
+\draw[flecha=clasico] (wbc.east) -- node[above, etq]{recorte} (wbc.east -| tipo.west);
+\draw[flecha=leuco] (tipo.east) -- (tipo.east -| out.west);
+\draw[flecha=clasico] (rbc.east) -- ++(0.2,0) |- node[pos=0.75, below, etq]{conteos} ($(out.west)+(0,0.2)$);
+\draw[flecha=dl] (aum.east) -- (yolo.west);
+\draw[flecha=dl] (yolo.east) -- node[above, etq]{recorte} (cnn.west);
+\draw[flecha=dl] (cnn.east) -- (cnn.east -| out.west);
+\draw[flecha=dl] (yolo.south) -- ++(0,-0.3) -| node[pos=0.25, below, etq]{conteos} (out.south);
+\end{tikzpicture}}

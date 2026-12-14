@@ -1,0 +1,10 @@
+# Las imágenes de los datasets no se suben: se descargan de sus fuentes (ver README).
+datos/**
+!datos/**/
+!datos/**/*.csv
+# Etiquetas originales del dataset de Zheng et al.: se descargan con el dataset.
+datos/WBC_Dataset1/
+datos/WBC_Dataset2/
+*.asv
+*.autosave
+slprj/
