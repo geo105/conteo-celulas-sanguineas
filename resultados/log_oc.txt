@@ -1,5 +1,0 @@
-C:\Program Files\MATLAB\R2026a\toolbox\matlab\codetools\+matlab\+internal\+liveeditor\openAndConvert.m  % static method or namespace function
-{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('type')" style="font-weight:bold">type</a>
-File 'matlab.internal.liveeditor.openAndConvert' not found.
-} 
-clc; diary('../resultados/log_oc2.txt'); type('C:\Program Files\MATLAB\R2026a\toolbox\matlab\codetools\+matlab\+internal\+liveeditor\openAndConvert.m'); dir('C:\Program Files\MATLAB\R2026a\toolbox\matlab\codetools\+matlab\+internal\+liveeditor'), diary off

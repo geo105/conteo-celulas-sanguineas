@@ -19,11 +19,17 @@ Proyecto final del curso EL5313 Procesamiento de Imágenes Digitales (UTEC, 2026
 | F1 glóbulos rojos | 0,83 | **0,95** |
 | F1 plaquetas | 0,65 | **0,92** |
 | Tipo de leucocito (267 células) | 81,6 % (SVM) | **92,9 %** (CNN) |
-| Sistema completo (50 frotis PBC nunca vistos) | 40/50 | **48/50** |
+| Sistema completo: tipo de leucocito en 50 frotis de PBC nunca vistos¹ | 40/50 | **48/50** |
+
+¹ En las dos columnas el tipo lo da la misma CNN; cambia el recorte del leucocito: el de la segmentación clásica (izquierda) o la caja de YOLO (derecha). La CNN se entrenó con la caja del experto, y el recorte de YOLO se le parece más.
 
 YOLO v4 en prueba: AP@0.5 de 0,985 (WBC), 0,964 (RBC) y 0,969 (PLT), con ≈ 0,07 s por imagen en nuestra máquina.
 
-**Cómo se mide.** Una detección cuenta como acierto si su centroide cae dentro de una caja anotada (emparejamiento uno a uno). Con eso se obtienen verdaderos positivos, falsos positivos y falsos negativos por clase, y de ahí precisión, *recall*, F1 y el error absoluto medio del conteo por imagen. El umbral de confianza de YOLO se elige por clase en el split de validación (máximo F1) y luego se fija para prueba. La ablación muestra que la normalización de color y de escala es lo que permite generalizar entre microscopios. Detalle completo en el [informe](informe/G8_Informe_Paper.pdf).
+**Qué tan seguras son las diferencias.** Con *bootstrap* por imagen, el F1 de YOLO tiene intervalos de confianza al 95 % de 0,98–1,00 (WBC), 0,94–0,96 (RBC) y 0,84–0,98 (PLT), y su ventaja sobre el método clásico es significativa en las tres clases, incluso en leucocitos (diferencia 0,019, IC 0,004–0,037). El intervalo de plaquetas es ancho porque en prueba solo hay 49 anotadas ([bootstrap_F1.csv](resultados/bootstrap_F1.csv)).
+
+**Cómo se mide.** Una detección cuenta como acierto si su centroide cae dentro de una caja anotada (con 5 px de margen solo para plaquetas, por su tamaño). El emparejamiento es uno a uno: cada centroide toma la primera caja libre que lo contiene. Con eso se obtienen verdaderos positivos, falsos positivos y falsos negativos por clase, y de ahí precisión, *recall*, F1 y el error absoluto medio del conteo por imagen. El umbral de confianza de YOLO se elige por clase en el split de validación (máximo F1) y luego se fija para prueba. Es un criterio más permisivo que IoU ≥ 0,5, adecuado para contar.
+
+**Ablación del método clásico.** La calibración de escala es decisiva en BCDD, cuyos glóbulos rojos son más pequeños: sin ella, su F1 cae de 0,77 a 0,62. La normalización de color ayuda sobre todo a los leucocitos (0,97 → 0,95 en total; 0,98 → 0,93 en Raabin). En plaquetas el efecto se invierte: sin normalizar color el F1 sube de 0,65 a 0,70, con solo 49 plaquetas en prueba ([clasico_txl_resumen.csv](resultados/clasico_txl_resumen.csv)). Detalle completo en el [informe](informe/G8_Informe_Paper.pdf).
 
 ## Estructura
 
@@ -37,6 +43,10 @@ YOLO v4 en prueba: AP@0.5 de 0,985 (WBC), 0,964 (RBC) y 0,969 (PLT), con ≈ 0,0
 │   ├── E5_wbc_cnn.m          Leucocito: CNN con transfer learning
 │   ├── E6_sistema_completo.m Detección + clasificación sobre frotis completos
 │   ├── E7_, E8_ …            Figuras del método y plaquetas con top-hat
+│   ├── G8_Proyecto_Final.m   Versión en texto del Live Script principal
+│   ├── main_avance_preliminar.m  Avance preliminar del curso (solo técnicas clásicas)
+│   ├── info_entorno.m        Registra versión de MATLAB, toolboxes y GPU en resultados/entorno.txt
+│   ├── R_exportar.m          Genera los Live Scripts y su exportación a HTML/PDF
 │   └── funciones/            Segmentación, watershed, emparejamiento de cajas, métricas
 ├── modelos/                  yolov4_txl.mat y cnn_wbc.mat entrenados
 ├── resultados/               Tablas CSV de métricas y registros de cada experimento
@@ -59,7 +69,9 @@ No se incluyen las imágenes; cada dataset se descarga de su fuente original:
 
 - **TXL-PBC** — Gan, Li y Wang, *Scientific Data* 12, 1694 (2025). https://github.com/lugan113/TXL-PBC_Dataset (licencia MIT) → `datos/TXL-PBC/`
 - **BCCD** — https://github.com/Shenggan/BCCD_Dataset (licencia MIT) → `datos/BCCD/`
-- **Leucocitos de Zheng et al.**, *Micron* (2018), Dataset 1 y 2 → `datos/WBC_Dataset1/`, `datos/WBC_Dataset2/`
+- **Leucocitos de Zheng et al.**, *Micron* (2018). https://github.com/zxaoyou/segmentation_WBC (licencia GPL-3.0), Dataset 1 y 2 → `datos/WBC_Dataset1/`, `datos/WBC_Dataset2/`
+
+Las figuras de `figuras/`, `imagenes/` e `informe/` muestran frotis y leucocitos de estos datasets (con nuestras anotaciones y resultados encima); los derechos de las fotos originales son de sus autores.
 
 Las tablas `datos/TXL-PBC/*.csv`, `datos/BCCD/anotaciones_BCCD.csv` y `datos/WBC_tipos.csv` son nuestras: indexan las imágenes y sus anotaciones.
 
