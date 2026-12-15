@@ -75,6 +75,10 @@ Las figuras de `figuras/`, `imagenes/` e `informe/` muestran frotis y leucocitos
 
 Las tablas `datos/TXL-PBC/*.csv`, `datos/BCCD/anotaciones_BCCD.csv` y `datos/WBC_tipos.csv` son nuestras: indexan las imágenes y sus anotaciones.
 
+## Licencia
+
+El código está bajo licencia [MIT](LICENSE). Las fotos de los datasets que aparecen en las figuras conservan las licencias de sus fuentes (ver Datos).
+
 ---
 
-**English summary.** MATLAB pipeline that counts red blood cells, white blood cells and platelets in peripheral blood smears from four microscopes and classifies each white cell. A classical branch (Reinhard color normalization, Otsu thresholds, morphology, marker-controlled watershed, k-means + SVM) is compared with a deep-learning branch (YOLO v4 with a SqueezeNet backbone for detection, transfer-learning CNN for classification) under the same evaluation protocol. On the test set YOLO v4 reaches F1 of 0.99 / 0.95 / 0.92 (WBC / RBC / PLT) and AP@0.5 of 0.985 / 0.964 / 0.969; the CNN classifies 92.9 % of white cells correctly.
+**English summary.** MATLAB pipeline that counts red blood cells, white blood cells and platelets in peripheral blood smears from four microscopes and classifies each white cell. A classical branch (Reinhard color normalization, Otsu thresholds, morphology, marker-controlled watershed, k-means + SVM) is compared with a deep-learning branch (YOLO v4 with a SqueezeNet backbone for detection, transfer-learning CNN for classification) under the same evaluation protocol. On the test set YOLO v4 reaches F1 of 0.99 / 0.95 / 0.92 (WBC / RBC / PLT) and AP@0.5 of 0.985 / 0.964 / 0.969; the CNN classifies 92.9 % of white cells correctly. Code under MIT license.
